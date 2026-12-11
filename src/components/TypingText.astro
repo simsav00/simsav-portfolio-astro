@@ -1,0 +1,54 @@
+---
+const {
+  as: Tag = "div",
+  speed = 50,
+  delay = false,
+  text = "",
+  ...props
+} = Astro.props;
+---
+
+<Tag
+  data-typing
+  data-typing-text={text}
+  data-typing-speed={speed}
+  data-typing-delay={delay || 0}
+  {...props}
+></Tag>
+
+<script is:inline>
+  (() => {
+    const startTyping = (element) => {
+      const text = element.dataset.typingText || "";
+      const speed = Number(element.dataset.typingSpeed) || 50;
+      const delay = Number(element.dataset.typingDelay) || 0;
+
+      let index = 0;
+      let timeout;
+      let startTimeout;
+
+      element.textContent = "";
+
+      const typeWriter = () => {
+        if (index < text.length) {
+          element.textContent += text.charAt(index);
+          index++;
+          timeout = setTimeout(typeWriter, speed);
+        }
+      };
+
+      if (delay) {
+        startTimeout = setTimeout(typeWriter, delay);
+      } else {
+        typeWriter();
+      }
+
+      element._typingCleanup = () => {
+        clearTimeout(timeout);
+        clearTimeout(startTimeout);
+      };
+    };
+
+    document.querySelectorAll("[data-typing]").forEach(startTyping);
+  })();
+</script>

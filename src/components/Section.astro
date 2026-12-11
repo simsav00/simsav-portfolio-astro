@@ -1,0 +1,22 @@
+---
+const {
+  as: Tag = "section",
+  class: className,
+  enableDefaultValues = true,
+  addBottomBorder = true,
+  ...props
+} = Astro.props;
+
+const classes = [
+  className,
+  enableDefaultValues &&
+    "min-h-[100dvh] md:min-h-[80dvh] flex flex-col justify-center items-center",
+  addBottomBorder && "border-b-4 border-dashed border-white-65",
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<Tag class={classes} {...props}>
+  <slot />
+</Tag>

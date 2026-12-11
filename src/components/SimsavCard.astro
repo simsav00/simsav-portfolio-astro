@@ -1,0 +1,34 @@
+---
+const {
+  as: Tag = "div",
+  addPadding = true,
+  floatingAnimation = false,
+  style,
+  class: className,
+  ...props
+} = Astro.props;
+
+const classes = [
+  className,
+  addPadding && "p-4",
+  `rounded-xl border-4 border-dashed border-white-85 
+  transition-all duration-300 hover:-translate-y-1 hover:border-solid
+  hover:shadow-xl hover:shadow-text-muted
+
+  bg-[linear-gradient(45deg,var(--tw-gradient-stops))]
+  from-white-05 to-white-10`,
+]
+  .filter(Boolean)
+  .join(" ");
+
+const styleString = [
+  floatingAnimation ? "animation: floating 3s linear infinite;" : "",
+  style,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<Tag {...props} class={classes} style={styleString || undefined}>
+  <slot />
+</Tag>

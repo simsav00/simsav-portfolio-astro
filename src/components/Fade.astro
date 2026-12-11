@@ -1,0 +1,36 @@
+---
+const {
+  delay = 100,
+  duration = 100,
+  class: className,
+  ...props
+} = Astro.props;
+---
+
+<div
+  data-fade
+  data-fade-delay={delay}
+  data-fade-duration={duration}
+  class={className}
+  style={`opacity:0;transition:opacity ${duration}ms ease ${delay}ms;`}
+  {...props}
+>
+  <slot />
+</div>
+
+<script is:inline>
+  (() => {
+    const reveal = (element) => {
+      const delay = Number(element.dataset.fadeDelay) || 0;
+      const duration = Number(element.dataset.fadeDuration) || 0;
+
+      element.style.transition = `opacity ${duration}ms ease ${delay}ms`;
+
+      requestAnimationFrame(() => {
+        element.style.opacity = "1";
+      });
+    };
+
+    document.querySelectorAll("[data-fade]").forEach(reveal);
+  })();
+</script>

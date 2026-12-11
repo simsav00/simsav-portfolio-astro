@@ -1,0 +1,100 @@
+---
+import BootScreen from "@sections/BootScreen/BootScreen.astro";
+import Hero from "@sections/Hero/Hero.astro";
+import About from "@sections/About/About.astro";
+import Projects from "@sections/Projects/Projects.astro";
+---
+
+<BootScreen />
+
+<main
+  id="main"
+  class="px-4 min-h-dvh flex flex-col gap-8"
+  style="visibility: hidden; opacity: 0;"
+>
+  <div
+    id="content"
+    role="presentation"
+    style="visibility: hidden; opacity: 0;"
+  >
+    <Hero />
+
+    <About />
+
+    <Projects />
+  </div>
+</main>
+
+<noscript>
+  <style>
+    #main,
+    #content {
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+    #main {
+      position: relative !important;
+    }
+    [data-boot-screen] {
+      display: none !important;
+    }
+    [data-hero-anim] {
+      animation-play-state: running !important;
+    }
+  </style>
+</noscript>
+
+<script is:inline>
+  (() => {
+    const boot = document.querySelector("[data-boot-screen]");
+    const main = document.getElementById("main");
+    const content = document.getElementById("content");
+
+    const revealMain = () => {
+      if (!main) return;
+
+      main.style.position = "fixed";
+      main.style.inset = "0";
+      main.style.animation = "show180 1s";
+      void main.offsetWidth;
+      main.style.visibility = "visible";
+      main.style.opacity = "1";
+    };
+
+    const revealContent = () => {
+      if (content) {
+        content.style.animation = "showSkew 1s";
+        content.style.visibility = "visible";
+        content.style.opacity = "1";
+        content.dataset.revealed = "true";
+      }
+
+      document.querySelectorAll("[data-hero-anim]").forEach((element) => {
+        element.style.animationPlayState = "running";
+      });
+
+      window.dispatchEvent(new Event("simsav:content"));
+    };
+
+    const finishBoot = () => {
+      if (boot) boot.remove();
+
+      if (!main) return;
+
+      main.style.position = "relative";
+      main.style.inset = "";
+    };
+
+    const start = () => {
+      setTimeout(revealMain, 2000);
+      setTimeout(revealContent, 2500);
+      setTimeout(finishBoot, 3500);
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", start, { once: true });
+    } else {
+      start();
+    }
+  })();
+</script>

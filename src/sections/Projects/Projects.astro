@@ -1,0 +1,27 @@
+---
+import Container from "@components/Container.astro";
+import Section from "@components/Section.astro";
+import PostCard from "@components/PostCard.astro";
+import projects from "./ProjectsList.js";
+---
+
+<Section id="projects">
+  <Container class="items-center" extended={true}>
+    <h2
+      class="font-bold border-b-4 border-dashed"
+      style="font-size: clamp(3rem, 6vw, 6rem);"
+    >
+      PROJECTS
+    </h2>
+
+    <div
+      class="grid grid-cols-[repeat(auto-fit,minmax(min(24rem,100%),1fr))] gap-6"
+    >
+      {
+        projects?.map((project) => (
+          <PostCard content={project} />
+        ))
+      }
+    </div>
+  </Container>
+</Section>

@@ -1,0 +1,20 @@
+---
+import porsche from "@img/cars/bootScreen/gt3rsnodejs.webp";
+import bmw from "@img/cars/bootScreen/f10php.webp";
+import s from "@assets/css/boot-screen.module.css";
+---
+
+<div class="flex justify-between items-center min-h-dvh absolute z-0" data-boot-screen>
+  <img
+    class={`block w-[50%] ${s.spriteLeft}`}
+    src={porsche.src}
+    alt="porsche"
+    fetchpriority="high"
+  />
+  <img
+    class={`block w-[50%] ${s.spriteRight}`}
+    src={bmw.src}
+    alt="bmw"
+    fetchpriority="high"
+  />
+</div>

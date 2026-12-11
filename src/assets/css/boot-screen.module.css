@@ -1,0 +1,26 @@
+
+.spriteLeft {
+    animation: slideLeft 1.5s ease-out;
+}
+
+.spriteRight {
+    animation: slideRight 1.5s ease-out;
+}
+
+@keyframes slideRight {
+    from{
+        transform: translateX(100%);
+    }
+    to{
+        transform: none;
+    }
+}
+
+@keyframes slideLeft {
+    from{
+        transform: translateX(-100%);
+    }
+    to{
+        transform: none;
+    }
+}

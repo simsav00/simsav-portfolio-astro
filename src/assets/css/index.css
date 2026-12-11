@@ -1,0 +1,127 @@
+@import "./animations.css";
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@300..700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;    
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+:root{
+
+    --accent-cta-btn--primary: hsla(200,100%,50%,1);
+    --accent-secondary:hsla(222,100%,50%);
+
+    --simsav-gradient: linear-gradient(
+                            to left, 
+                            var(--accent-cta-btn--primary), 
+                            var(--accent-secondary)
+                        );
+
+    --elevated-alt: hsla(220,35%,15%,1);
+    
+    
+    --surface: hsla(219,50%,10%,1);
+    --surface-10: hsla(219,50%,10%,0.10);
+    --surface-25: hsla(219,50%,10%,0.25);
+    --surface-50: hsla(219,50%,10%,0.50);
+    --surface-75: hsla(219,50%,10%,0.75);
+    --surface-95: hsla(219,50%,10%,0.95);
+
+    --elevated: hsla(220,22%,20%,1);
+    --elevated-10: hsla(220,22%,20%,0.10);
+    --elevated-25: hsla(220,22%,20%,0.25);
+    --elevated-50: hsla(220,22%,20%,0.50);
+    --elevated-75: hsla(220,22%,20%,0.75);
+    --elevated-95: hsla(220,22%,20%,0.95);
+
+    --elevated-2: hsla(222,25%,40%,1);
+    --elevated-2-10: hsla(222,25%,40%,0.10);
+    --elevated-2-25: hsla(222,25%,40%,0.25);
+    --elevated-2-50: hsla(222,25%,40%,0.50);
+    --elevated-2-75: hsla(222,25%,40%,0.75);
+    --elevated-2-95: hsla(222,25%,40%,0.95);
+
+    --elevated-3: hsla(220,22%,35%,1);
+    --elevated-3-10: hsla(220,22%,35%,0.10);
+    --elevated-3-25: hsla(220,22%,35%,0.25);
+    --elevated-3-50: hsla(220,22%,35%,0.50);
+    --elevated-3-75: hsla(220,22%,35%,0.75);
+    --elevated-3-95: hsla(220,22%,35%,0.95);
+
+    --elevated-4: hsla(220,22%,45%,1);
+    --elevated-4-10: hsla(220,22%,45%,0.10);
+    --elevated-4-25: hsla(220,22%,45%,0.25);
+    --elevated-4-50: hsla(220,22%,45%,0.50);
+    --elevated-4-75: hsla(220,22%,45%,0.75);
+    --elevated-4-95: hsla(220,22%,45%,0.95);
+
+    --elevated-hover: hsla(221,18%,28%,1);
+
+    --color-cta-btn--primary: hsla(0,0%,100%,1);
+    --color-secondary: hsla(0,0%,0%,1);
+
+    --colour-primary:  hsla(0,0%,100%,1);
+    --colour-secondary:hsla(0,0%,0%,1);
+
+    --white-hsl: 0, 0%, 100%;
+    --white-muted-05: hsla(var(--white-hsl), 0.05);
+    --white-muted-10: hsla(var(--white-hsl), 0.10);
+    --white-muted-25: hsla(var(--white-hsl), 0.25);
+    --white-muted-45: hsla(var(--white-hsl), 0.45);
+    --white-muted-65: hsla(var(--white-hsl), 0.65);
+    --white-muted-75: hsla(var(--white-hsl), 0.75);
+    --white-muted-85: hsla(var(--white-hsl), 0.85);
+
+    --black-hsl: 0, 0%, 0%;
+    --black-muted-05: hsla(var(--black-hsl), 0.05);
+    --black-muted-10: hsla(var(--black-hsl), 0.10);
+    --black-muted-25: hsla(var(--black-hsl), 0.25);
+    --black-muted-45: hsla(var(--black-hsl), 0.45);
+    --black-muted-65: hsla(var(--black-hsl), 0.65);
+    --black-muted-75: hsla(var(--black-hsl), 0.75);
+    --black-muted-85: hsla(var(--black-hsl), 0.85);
+
+    --colour-muted: var(--white-muted-75);
+    
+    --heading: clamp(1.5rem, 7vw, 2rem);
+
+    --bg-dotted-surface: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15'><rect x='5.5' y='5.5' width='1' height='1' fill='white'/></svg>"),
+                            linear-gradient(var(--surface));
+
+    --bg-dotted-elevated-alt: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15'><rect x='5.5' y='5.5' width='1' height='1' fill='white'/></svg>"),
+                            linear-gradient(var(--elevated-alt));                                 
+
+    font-size: 100%;
+    overflow-x: hidden;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+
+    /* letter-spacing: .25px; */
+}
+
+body{
+    background: var(--surface);
+}
+
+main{
+    background: var(--bg-dotted-elevated-alt);
+}
+
+p{
+    opacity: .85;
+    font-size:1.1rem;
+}
+
+
+#app{
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100dvh;
+    position: relative;
+}

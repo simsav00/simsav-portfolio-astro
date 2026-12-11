@@ -1,0 +1,40 @@
+---
+import s from "@assets/css/tags.module.css";
+
+const {
+  entries = null,
+  class: className,
+  liClassName,
+  addDefaultStyles = true,
+  defaultPadding = true,
+  ...props
+} = Astro.props;
+
+const hasChildren = Astro.slots.has("default");
+
+const listClasses = [
+  className,
+  s.tags,
+  addDefaultStyles && "flex items-center gap-3 flex-wrap",
+]
+  .filter(Boolean)
+  .join(" ");
+
+const itemClasses = [
+  liClassName,
+  defaultPadding && "p-4",
+  "border-[1px] border-dashed border-white rounded-lg text-[1.1rem] flex items-center",
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<ul class={listClasses} {...props}>
+  {
+    hasChildren ? (
+      <slot />
+    ) : (
+      entries?.map((entry) => <li class={itemClasses}>{entry}</li>)
+    )
+  }
+</ul>

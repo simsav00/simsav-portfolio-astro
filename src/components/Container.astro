@@ -1,0 +1,26 @@
+---
+const {
+  as: Tag = "div",
+  class: className,
+  extended = false,
+  fullWidth = true,
+  defaultLayout = true,
+  defaultResponsiveBehaviour = true,
+  ...props
+} = Astro.props;
+
+const classes = [
+  className,
+  extended ? "max-w-[100rem]" : "max-w-6xl",
+  fullWidth && "w-full",
+  defaultLayout && "flex flex-col gap-28",
+  defaultResponsiveBehaviour && "my-32",
+  "",
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<Tag class={classes} {...props}>
+  <slot />
+</Tag>

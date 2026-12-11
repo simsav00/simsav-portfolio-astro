@@ -1,0 +1,26 @@
+---
+import SimsavCard from "@components/SimsavCard.astro";
+
+const {
+  as: Tag = "section",
+  class: className,
+  heading = null,
+  addSimsavCard = true,
+  ...props
+} = Astro.props;
+
+const Component = addSimsavCard ? SimsavCard : Tag;
+---
+
+{
+  heading && (
+    <Component class={className} {...props}>
+      <h2 class="font-bold mb-4 text-[2rem] border-b-2 border-white-45 sm:w-max pr-8">
+        {heading}
+      </h2>
+      <div class="flex flex-col gap-4">
+        <slot />
+      </div>
+    </Component>
+  )
+}
