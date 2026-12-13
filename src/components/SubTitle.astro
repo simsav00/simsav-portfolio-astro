@@ -1,0 +1,15 @@
+---
+const { as: Tag = "h3", class: className, style, ...props } = Astro.props;
+
+const classes = ["font-bold border-l-4 border-solid pl-3", className]
+    .filter(Boolean)
+    .join(" ");
+
+const styles = ["font-size: clamp(1.25rem, 7vw, 2rem)", style]
+    .filter(Boolean)
+    .join("; ");
+---
+
+<Tag class={classes} style={styles} {...props}>
+    <slot />
+</Tag>

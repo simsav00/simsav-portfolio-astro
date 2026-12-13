@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@300..700&display=swap');
 @tailwind base;
 @tailwind components;
-@tailwind utilities;    
+@tailwind utilities;
 
 *{
     margin: 0;
@@ -13,19 +13,19 @@
 
 :root{
 
-    --accent-cta-btn--primary: hsla(200,100%,50%,1);
+    --accent-cta-btn--primary: hsla(206,100%,50%,1);
     --accent-secondary:hsla(222,100%,50%);
 
     --simsav-gradient: linear-gradient(
-                            to left, 
-                            var(--accent-cta-btn--primary), 
+                            to left,
+                            var(--accent-cta-btn--primary),
                             var(--accent-secondary)
                         );
 
     --elevated-alt: hsla(220,35%,15%,1);
-    
-    
-    --surface: hsla(219,50%,10%,1);
+
+
+    --surface: hsla(219,50%,6%,1);
     --surface-10: hsla(219,50%,10%,0.10);
     --surface-25: hsla(219,50%,10%,0.25);
     --surface-50: hsla(219,50%,10%,0.50);
@@ -87,14 +87,14 @@
     --black-muted-85: hsla(var(--black-hsl), 0.85);
 
     --colour-muted: var(--white-muted-75);
-    
+
     --heading: clamp(1.5rem, 7vw, 2rem);
 
     --bg-dotted-surface: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15'><rect x='5.5' y='5.5' width='1' height='1' fill='white'/></svg>"),
                             linear-gradient(var(--surface));
 
     --bg-dotted-elevated-alt: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15'><rect x='5.5' y='5.5' width='1' height='1' fill='white'/></svg>"),
-                            linear-gradient(var(--elevated-alt));                                 
+                            linear-gradient(var(--surface));
 
     font-size: 100%;
     overflow-x: hidden;

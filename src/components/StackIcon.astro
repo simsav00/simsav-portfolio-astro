@@ -1,41 +1,36 @@
 ---
 import icons from "@src/lib/icons.json";
 
-const {
-  name,
-  variant = "light",
-  class: className,
-  style,
-} = Astro.props;
+const { name, variant = "light", class: className, style } = Astro.props;
 
 const entry = icons[name];
 const source =
-  typeof entry === "string"
-    ? entry
-    : entry?.[variant] ?? entry?.dark ?? entry?.light;
+    typeof entry === "string"
+        ? entry
+        : (entry?.[variant] ?? entry?.dark ?? entry?.light);
 
 let svg = source ?? "";
 
 if (svg) {
-  const token = `icon-${Math.random().toString(36).slice(2, 10)}`;
-  const ids = new Set(
-    [...svg.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]),
-  );
+    const token = `icon-${Math.random().toString(36).slice(2, 10)}`;
+    const ids = new Set(
+        [...svg.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]),
+    );
 
-  for (const id of ids) {
-    svg = svg
-      .replaceAll(`id="${id}"`, `id="${token}-${id}"`)
-      .replaceAll(`url(#${id})`, `url(#${token}-${id})`)
-      .replaceAll(`href="#${id}"`, `href="#${token}-${id}"`);
-  }
+    for (const id of ids) {
+        svg = svg
+            .replaceAll(`id="${id}"`, `id="${token}-${id}"`)
+            .replaceAll(`url(#${id})`, `url(#${token}-${id})`)
+            .replaceAll(`href="#${id}"`, `href="#${token}-${id}"`);
+    }
 
-  svg = svg.replace(
-    /<svg([^>]*)>/,
-    '<svg$1 style="width: 100%; height: 100%; display: block;">',
-  );
+    svg = svg.replace(
+        /<svg([^>]*)>/,
+        '<svg$1 style="width: 100%; height: 100%; display: block;">',
+    );
 }
 
 const styleString = `display:inline-block;line-height:0;${style ?? ""}`;
 ---
 
-<span class={className} style={styleString} set:html={svg}></span>
+<span class={className} style={styleString} set:html={svg} />
