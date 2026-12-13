@@ -42,8 +42,15 @@ export const professionalProjects = [
 
 export const passionProjects = [
     {
-        title: "simsav is a dev",
+        title: "simsav is a dev (Astro version)",
         href: "/",
+        datetime: "2026-12-13",
+        img: images.simsavisadevastro,
+        techStack: ['astro', 'js', 'tailwindcss', 'cloudflare'],
+    },
+    {
+        title: "simsav is a dev",
+        href: "https://cf9116ae.simsavintro.pages.dev/",
         datetime: "2026-07-15",
         img: images.simsavisadev,
         techStack: ['preact', 'react', 'js', 'tailwindcss', 'cloudflare'],
@@ -82,12 +89,5 @@ export const passionProjects = [
         datetime: "2025-10-29",
         img: images.slideshowscreen,
         techStack: ['html5', 'css3', 'js'],
-    },
-    {
-        title: "Trashformers",
-        href: "https://trashformers.pages.dev/",
-        datetime: "2025-10-14",
-        img: images.trashformers,
-        techStack: ['html5', 'css3'],
     },
 ];
