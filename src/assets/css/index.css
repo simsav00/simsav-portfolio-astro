@@ -13,8 +13,8 @@
 
 :root{
 
-    --accent-cta-btn--primary: hsla(206,100%,50%,1);
-    --accent-secondary:hsla(222,100%,50%);
+    --accent-cta-btn--primary: hsla(206, 100%, 39%, 1);
+    --accent-secondary: hsla(222, 100%, 46%, 1);
 
     --simsav-gradient: linear-gradient(
                             to left,
@@ -90,10 +90,7 @@
 
     --heading: clamp(1.5rem, 7vw, 2rem);
 
-    --bg-dotted-surface: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15'><rect x='5.5' y='5.5' width='1' height='1' fill='white'/></svg>"),
-                            linear-gradient(var(--surface));
-
-    --bg-dotted-elevated-alt: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15'><rect x='5.5' y='5.5' width='1' height='1' fill='white'/></svg>"),
+    --bg-dotted-surface: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15'><rect x='5.5' y='5.5' width='1' height='1' fill='hsla(0,0%,50%)'/></svg>"),
                             linear-gradient(var(--surface));
 
     font-size: 100%;
@@ -110,7 +107,7 @@ body{
 }
 
 main{
-    background: var(--bg-dotted-elevated-alt);
+    background: var(--bg-dotted-surface);
 }
 
 p{

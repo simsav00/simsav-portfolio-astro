@@ -5,75 +5,76 @@ import TextSection from "@components/TextSection.astro";
 import Tags from "@components/Tags/Tags.astro";
 import StackIcon from "@components/StackIcon.astro";
 import grayHero86 from "@img/cars/greyhero86.webp";
+import _4g63 from "@img/cars/4g63.webp";
 
 const icons = [
-  "html5",
-  "css3",
-  "sass",
-  "js",
-  "react",
-  "preact",
-  "reactrouter",
-  "tailwindcss",
-  "php",
-  "mysql",
-  "laravel",
-  "git",
-  "linux",
-  "apache",
-  "nginx",
-  "npm2",
-  "cloudflare",
+    "html5",
+    "css3",
+    "sass",
+    "js",
+    "react",
+    "preact",
+    "reactrouter",
+    "astro",
+    "tailwindcss",
+    "php",
+    "mysql",
+    "laravel",
+    "git",
+    "linux",
+    "apache",
+    "nginx",
+    "npm2",
+    "cloudflare",
 ];
 ---
 
 <Section id="about">
-  <Container>
-    <TextSection heading="About me" class="relative">
-      <img
-        src={grayHero86.src}
-        alt=""
-        aria-hidden="true"
-        class="absolute w-32 -top-8 right-0 xl:w-40 xl:-right-12 -scale-x-100 hover:-scale-x-110 transition-all duration-200"
-      />
+    <Container>
+        <TextSection heading="About me" class="relative">
+            <img
+                src={grayHero86.src}
+                alt=""
+                aria-hidden="true"
+                class="absolute w-32 -top-8 right-0 xl:w-40 xl:-right-12 -scale-x-100 hover:-scale-x-110 transition-all duration-200"
+            />
 
-      <p>
-        I'm simsav—an Indonesian self-taught full-stack web developer with big
-        ambitions. As of 2026, I'm a tenth-grade student at a vocational high
-        school, majoring in Computer and Network Engineering. My program is taught
-        by specialised teachers who help me build practical skills in computers
-        and networking, and it also provides opportunities to gain real-world
-        experience through internships at professional companies.
-      </p>
+            <p>
+                I'm simsav—an Indonesian self-taught full-stack web developer
+                with big ambitions. As of 2026, I'm a tenth-grade student at a
+                vocational high school, majoring in Computer and Network
+                Engineering. My program is taught by specialised teachers who
+                help me build practical skills in computers and networking, and
+                it also provides opportunities to gain real-world experience
+                through internships at professional companies.
+            </p>
 
-      <p></p>
-    </TextSection>
+            <p></p>
+        </TextSection>
 
-    <TextSection heading="Skillset" class="relative">
-      <img
-        src=""
-        alt=""
-        aria-hidden="true"
-        class="absolute w-48 -top-[4.5rem] -scale-x-100"
-      />
+        <TextSection heading="Skillset" class="relative">
+            <img
+                src={_4g63.src}
+                alt=""
+                aria-hidden="true"
+                class="absolute w-24 -top-8 right-0 xl:w-32 xl:-right-12 -scale-x-100 hover:-scale-x-110 transition-all duration-200"
+            />
 
-      <p>
-        These are the programming languages and technologies I had mostly taught
-        myself and work with over the years:
-      </p>
+            <p>
+                These are the programming languages and technologies I had
+                mostly taught myself and work with over the years:
+            </p>
 
-      <Tags
-        addDefaultStyles={false}
-        class="grid grid-cols-[repeat(auto-fit,minmax(min(4rem,100%),1fr))] gap-2"
-      >
-        {
-          icons.map((icon) => (
-            <li title={icon}>
-              <StackIcon name={icon} variant="dark" />
-            </li>
-          ))
-        }
-      </Tags>
-    </TextSection>
-  </Container>
+            <Tags
+                addDefaultStyles={false}
+                class="grid grid-cols-[repeat(auto-fit,minmax(min(4rem,100%),1fr))] gap-2"
+            >
+                {icons.map((icon) => (
+                    <li title={icon}>
+                        <StackIcon name={icon} variant="dark" />
+                    </li>
+                ))}
+            </Tags>
+        </TextSection>
+    </Container>
 </Section>

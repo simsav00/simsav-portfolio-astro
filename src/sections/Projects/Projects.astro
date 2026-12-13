@@ -9,52 +9,44 @@ import { professionalProjects, passionProjects } from "./ProjectsList.js";
 ---
 
 <Section id="projects">
-  <Container class="items-center" extended={true}>
-    <h2
-      class="font-bold border-b-4 border-dashed"
-      style="font-size: clamp(3rem, 6vw, 6rem);"
-    >
-      PROJECTS
-    </h2>
+    <Container class="items-center" extended={true}>
+        <h2
+            class="font-bold border-b-4 border-dashed"
+            style="font-size: clamp(3rem, 6vw, 6rem);"
+        >
+            PROJECTS
+        </h2>
 
-    <div class="w-full flex flex-col gap-6">
-      <SubTitle>Professional projects</SubTitle>
-      <div
-        class="grid grid-cols-[repeat(auto-fit,minmax(min(24rem,100%),1fr))] gap-6"
-      >
-        {
-          professionalProjects?.map((project) => (
-            <PostCard content={project} />
-          ))
-        }
-      </div>
-    </div>
+        <div class="w-full flex flex-col gap-6">
+            <SubTitle>Professional projects</SubTitle>
+            <div class="grid grid-cols-[repeat(auto-fit,minmax(min(24rem,100%),1fr))] gap-6">
+                {professionalProjects?.map((project) => (
+                    <PostCard content={project} />
+                ))}
+            </div>
+        </div>
 
-    <div class="w-full flex flex-col gap-6">
-      <SubTitle>Passion projects</SubTitle>
-      <div
-        class="grid grid-cols-[repeat(auto-fit,minmax(min(24rem,100%),1fr))] gap-6"
-      >
-        {
-          passionProjects?.map((project) => (
-            <PostCard content={project} />
-          ))
-        }
-      </div>
-    </div>
+        <div class="w-full flex flex-col gap-6">
+            <SubTitle>Passion projects</SubTitle>
+            <div class="grid grid-cols-[repeat(auto-fit,minmax(min(24rem,100%),1fr))] gap-6">
+                {passionProjects?.map((project) => (
+                    <PostCard content={project} />
+                ))}
+            </div>
+        </div>
 
-    <div class="flex justify-center">
-      <Button
-        class="bg-accent-primary"
-        href="https://github.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span class="flex items-center gap-3">
-          <StackIcon name="github" class="w-6 h-6" />
-          <span>View my GitHub</span>
-        </span>
-      </Button>
-    </div>
-  </Container>
+        <div class="flex justify-center">
+            <Button
+                class="bg-accent-primary"
+                href="https://github.com/simsav00"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <span class="flex items-center gap-3">
+                    <StackIcon name="github" class="w-6 h-6" />
+                    <span>View my GitHub</span>
+                </span>
+            </Button>
+        </div>
+    </Container>
 </Section>

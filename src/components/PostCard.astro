@@ -8,52 +8,57 @@ const { content, class: className, ...props } = Astro.props;
 const imageSrc = content?.img?.src ?? content?.img;
 
 const dateLabel = new Intl.DateTimeFormat("en-GB", {
-  year: "numeric",
-  month: "short",
-  day: "2-digit",
-  weekday: "short",
+    year: "numeric",
+    month: "short",
+    day: "2-digit",
+    weekday: "short",
 }).format(new Date(content?.datetime?.toString()));
 ---
 
 <SimsavCard
-  as="a"
-  addPadding={false}
-  href={content?.href}
-  target="_blank"
-  rel="noopener noreferrer"
-  class={className}
-  {...props}
+    as="a"
+    addPadding={false}
+    href={content?.href}
+    target="_blank"
+    rel="noopener noreferrer"
+    class={className}
+    {...props}
 >
-  <figure class="flex flex-col">
-    <img
-      src={imageSrc}
-      alt={content?.altText || content?.title}
-      fetchpriority="medium"
-      class="object-cover aspect-video rounded-tr-md rounded-tl-md"
-    />
+    <figure class="flex flex-col">
+        <img
+            src={imageSrc}
+            alt={content?.altText || content?.title}
+            loading="lazy"
+            class="object-cover aspect-video rounded-tr-md rounded-tl-md"
+        />
 
-    <figcaption class="p-4 flex flex-col gap-2">
-      <h2 class="font-bold" style="font-size: clamp(1.48rem, 5vw, 1.86rem);">
-        {content?.title}
-      </h2>
+        <figcaption class="p-4 flex flex-col gap-2">
+            <h2
+                class="font-bold"
+                style="font-size: clamp(1.48rem, 5vw, 1.86rem);"
+            >
+                {content?.title}
+            </h2>
 
-      <div class="flex gap-2">
-        <span class="font-bold">{content?.author || "simsav"}</span>
+            <div class="flex gap-2">
+                <span class="font-bold">{content?.author || "simsav"}</span>
 
-        <span aria-hidden="true">•</span>
+                <span aria-hidden="true">•</span>
 
-        <time datetime={content?.datetime}>{dateLabel}</time>
-      </div>
+                <time datetime={content?.datetime}>{dateLabel}</time>
+            </div>
 
-      <Tags class="">
-        {
-          content?.techStack?.map((icon) => (
-            <li title={icon}>
-              <StackIcon name={icon} variant="dark" style="width: 2rem;" />
-            </li>
-          ))
-        }
-      </Tags>
-    </figcaption>
-  </figure>
+            <Tags class="">
+                {content?.techStack?.map((icon) => (
+                    <li title={icon}>
+                        <StackIcon
+                            name={icon}
+                            variant="dark"
+                            style="width: 2rem;"
+                        />
+                    </li>
+                ))}
+            </Tags>
+        </figcaption>
+    </figure>
 </SimsavCard>
