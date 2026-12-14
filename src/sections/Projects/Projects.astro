@@ -6,10 +6,17 @@ import SubTitle from "@components/SubTitle.astro";
 import Button from "@components/Button.astro";
 import StackIcon from "@components/StackIcon.astro";
 import { professionalProjects, passionProjects } from "./ProjectsList.js";
+
+import chassis from "@img/cars/chassis.webp";
 ---
 
-<Section id="projects">
-    <Container class="items-center" extended={true}>
+<Section id="projects" class="relative">
+    <img
+        src={chassis.src}
+        class="absolute top-0 -right-10 -z-1 opacity-40 max-w-none w-[32rem] sm:w-[64rem]"
+        alt=""
+    />
+    <Container class="items-center z-0" extended={true}>
         <h2
             class="font-bold border-b-4 border-dashed"
             style="font-size: clamp(3rem, 6vw, 6rem);"

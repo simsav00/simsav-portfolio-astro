@@ -50,6 +50,19 @@ import Projects from "@sections/Projects/Projects.astro";
     const main = document.getElementById("main");
     const content = document.getElementById("content");
 
+    const lockScroll = () => {
+      document.documentElement.style.overflow = "hidden";
+      if (document.body) document.body.style.overflow = "hidden";
+      window.scrollTo(0, 0);
+    };
+
+    const unlockScroll = () => {
+      document.documentElement.style.overflow = "";
+      if (document.body) document.body.style.overflow = "";
+    };
+
+    lockScroll();
+
     const revealMain = () => {
       if (!main) return;
 
@@ -77,6 +90,7 @@ import Projects from "@sections/Projects/Projects.astro";
     };
 
     const finishBoot = () => {
+      unlockScroll();
       if (boot) boot.remove();
 
       if (!main) return;
@@ -86,8 +100,8 @@ import Projects from "@sections/Projects/Projects.astro";
     };
 
     const start = () => {
-      setTimeout(revealMain, 2000);
-      setTimeout(revealContent, 2500);
+      setTimeout(revealMain, 1600);
+      setTimeout(revealContent, 2000);
       setTimeout(finishBoot, 3500);
     };
 
