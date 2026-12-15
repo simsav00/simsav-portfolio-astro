@@ -93,10 +93,12 @@ import Projects from "@sections/Projects/Projects.astro";
       unlockScroll();
       if (boot) boot.remove();
 
-      if (!main) return;
+      if (main) {
+        main.style.position = "relative";
+        main.style.inset = "";
+      }
 
-      main.style.position = "relative";
-      main.style.inset = "";
+      window.dispatchEvent(new Event("simsav:boot-finished"));
     };
 
     const start = () => {

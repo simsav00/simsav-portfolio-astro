@@ -1,4 +1,5 @@
 ---
+import "lenis/dist/lenis.css";
 import "@assets/css/index.css";
 ---
 
@@ -15,5 +16,173 @@ import "@assets/css/index.css";
     <div id="app">
       <slot />
     </div>
+
+    <script>
+      import Lenis from "lenis";
+
+      const reducedMotionQuery = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+      let lenis = null;
+
+      const onBootFinished = () => {
+        if (!lenis) return;
+        lenis.start();
+        lenis.resize();
+      };
+
+      const initLenis = () => {
+        if (lenis || reducedMotionQuery.matches) return;
+
+        lenis = new Lenis({
+          autoRaf: true,
+          lerp: 0.08,
+        });
+
+        if (document.querySelector("[data-boot-screen]")) {
+          lenis.stop();
+          window.addEventListener("simsav:boot-finished", onBootFinished, {
+            once: true,
+          });
+        }
+      };
+
+      const destroyLenis = () => {
+        window.removeEventListener("simsav:boot-finished", onBootFinished);
+        lenis?.destroy();
+        lenis = null;
+      };
+
+      initLenis();
+
+      // Lenis ignores native scrolls while a wheel/programmatic animation is
+      // in flight (isScrolling === "smooth") and keeps driving the page
+      // toward its old target, so grabbing the scrollbar (or scrolling with
+      // the keyboard) mid-animation fights it: the viewport snaps back to
+      // the previous position. Hand control back to the browser by stopping
+      // the animation and syncing Lenis to the actual scroll position;
+      // subsequent native scrolls are then picked up by Lenis as usual.
+      const onScrollbarPointerDown = (event) => {
+        if (!lenis || lenis.isStopped || event.button !== 0) return;
+
+        const clientWidth = document.documentElement.clientWidth;
+        const inScrollbarGutter = event.clientX >= clientWidth;
+        // Overlay scrollbars occupy no gutter; their thumb sits over the
+        // content at the right edge and reports the `<html>` element.
+        const onOverlayScrollbar =
+          clientWidth === window.innerWidth &&
+          event.clientX >= window.innerWidth - 16 &&
+          event.target === document.documentElement;
+
+        if (inScrollbarGutter || onOverlayScrollbar) lenis.reset();
+      };
+
+      const nativeScrollKeys = new Set([
+        "ArrowUp",
+        "ArrowDown",
+        "PageUp",
+        "PageDown",
+        "Home",
+        "End",
+        " ",
+      ]);
+
+      const onNativeScrollKeyDown = (event) => {
+        if (
+          !lenis ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.altKey ||
+          !nativeScrollKeys.has(event.key)
+        ) {
+          return;
+        }
+        const target = event.target;
+        if (
+          target instanceof Element &&
+          target.closest("input, textarea, select, [contenteditable]")
+        ) {
+          return;
+        }
+        if (lenis.isScrolling === "smooth") lenis.reset();
+      };
+
+      const onScroll = () => {
+        if (!lenis || lenis.isScrolling !== "smooth") return;
+        // Lenis writes its animated position with behavior:"instant", so a
+        // scroll position far from it can only be a native scroll (scrollbar
+        // drag, keyboard, find-in-page, ...) that Lenis would override.
+        // Allow a few frames of velocity for scroll events still in flight.
+        const tolerance = 8 + Math.abs(lenis.velocity) * 4;
+        if (Math.abs(window.scrollY - lenis.animatedScroll) > tolerance) {
+          lenis.reset();
+        }
+      };
+
+      document.addEventListener("pointerdown", onScrollbarPointerDown);
+      document.addEventListener("keydown", onNativeScrollKeyDown);
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      reducedMotionQuery.addEventListener("change", (event) => {
+        if (event.matches) {
+          destroyLenis();
+        } else {
+          initLenis();
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!lenis) return;
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
+        }
+
+        const link =
+          event.target instanceof Element
+            ? event.target.closest("a[href]")
+            : null;
+        if (!(link instanceof HTMLAnchorElement)) return;
+        if (link.target && link.target !== "_self") return;
+        if (link.hasAttribute("download")) return;
+
+        const rawHref = link.getAttribute("href");
+        if (!rawHref) return;
+
+        if (rawHref === "#") {
+          event.preventDefault();
+          lenis.scrollTo(0);
+          return;
+        }
+
+        let targetUrl;
+        try {
+          targetUrl = new URL(link.href, window.location.href);
+        } catch {
+          return;
+        }
+
+        if (
+          targetUrl.origin !== window.location.origin ||
+          targetUrl.pathname !== window.location.pathname ||
+          !targetUrl.hash
+        ) {
+          return;
+        }
+
+        const targetId = decodeURIComponent(targetUrl.hash.slice(1));
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+
+        event.preventDefault();
+        lenis.scrollTo(targetEl);
+      });
+    </script>
   </body>
 </html>
