@@ -1,43 +1,51 @@
-# Astro Starter Kit: Minimal
+# simsav — is a dev
+
+<!-- TODO: replace placeholders with the live site URL and a screenshot -->
+**Live site:** _Coming soon — add URL here_
+
+![Screenshot of the portfolio](<!-- TODO: add screenshot path, e.g. docs/screenshot.png -->)
+
+Personal portfolio of simsav, an Indonesian self-taught full-stack web developer. Single-page static site with a boot-screen intro, hero, about/skillset, and professional + passion projects sections.
+
+## Tech stack
+
+- **Astro** 7.5 — static output
+- **Tailwind CSS** 3.4 via PostCSS + Autoprefixer (v3, not v4)
+- **tech-stack-icons** — tech badges rendered inline as SVG by `src/components/StackIcon.astro`
+
+## Prerequisites
+
+- Node.js `>=22.23.4` (see `engines` in `package.json`)
+- npm
+
+## Commands
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev      # dev server at http://localhost:4321
+npm run build    # production build to dist/
+npm run preview  # preview the production build locally
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+There are no test, lint, or typecheck scripts — `npm run build` is the verification step.
 
-## 🚀 Project Structure
+## Adding / editing a project
 
-Inside of your Astro project, you'll see the following folders and files:
+Projects live in `src/sections/Projects/ProjectsList.js`, in two arrays: `professionalProjects` and `passionProjects`. They're rendered by `src/sections/Projects/Projects.astro` via `PostCard`, in array order.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+1. Add a screenshot as `.webp` to `src/assets/img/projects/`. That folder's `index.js` barrel auto-loads images keyed by filename stem, so `fishdashboard.webp` becomes `images.fishdashboard` (avoid hyphens in filenames).
+2. Add an entry:
+
+```js
+{
+    title: "My Project",
+    href: "https://example.com/",
+    datetime: "2026-01-15",
+    img: images.myproject, // stem of the .webp added above
+    techStack: ['astro', 'tailwindcss'], // keys from tech-stack-icons/icons.json
+},
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Tech stack icons
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+`techStack` strings must match keys in `node_modules/tech-stack-icons/icons.json` (check there; don't edit that file — it's package data). `StackIcon.astro` looks up `icons[name].svg[variant]` (`light` by default, falling back to `dark`/`grayscale`) and rewrites SVG ids per instance. An unknown name renders nothing, with no error — so verify the key exists before adding it.
