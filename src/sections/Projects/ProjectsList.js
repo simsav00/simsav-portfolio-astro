@@ -42,9 +42,9 @@ export const professionalProjects = [
 
 export const passionProjects = [
     {
-        title: "simsav is a dev (Astro version)",
+        title: "simsav is a dev (Remastered)",
         href: "/",
-        datetime: "2026-12-13",
+        datetime: "2026-12-16",
         img: images.simsavisadevastro,
         techStack: ['astro', 'js', 'tailwindcss', 'cloudflare'],
     },
@@ -57,7 +57,7 @@ export const passionProjects = [
     },
     {
         title: "simsav social (successor of Auto86)",
-        href: "https://simsavsocial.pages.dev/",
+        href: "https://simsavsocial26.pages.dev/",
         datetime: "2026-06-18",
         img: images.simsavsocial,
         techStack: ['react', 'reactrouter', 'js', 'tailwindcss', 'php', 'mysql', 'cloudflare', 'apache', 'pwa'],

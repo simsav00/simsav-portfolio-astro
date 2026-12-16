@@ -7,6 +7,7 @@ import StackIcon from "@components/StackIcon.astro";
 import grayHero86 from "@img/cars/greyhero86.webp";
 import _4g63 from "@img/cars/4g63.webp";
 import gr86cup from "@img/cars/gr86-cup.webp";
+import gryariscup from "@img/cars/blackyaris-rally.webp";
 
 const icons = [
     "html5",
@@ -37,7 +38,14 @@ const icons = [
     <img
         src={gr86cup.src}
         alt=""
-        class="absolute opacity-40 max-w-none   w-[64rem] -top-[5rem] -left-[32rem] rotate-12 -z-0"
+        fetchpriority="high"
+        class="absolute brightness-50 max-w-none w-[64rem] -top-[5rem] -left-[32rem] rotate-12 -z-0"
+    />
+    <img
+        src={gryariscup.src}
+        alt=""
+        fetchpriority="high"
+        class="absolute brightness-50 max-w-none w-[64rem] -bottom-[5rem] -right-[32rem] rotate-12 -z-0"
     />
     <Container>
         <TextSection heading="About me" class="relative">
