@@ -1,8 +1,90 @@
-@import "./animations.css";
 @import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@300..700&display=swap');
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "./animations.css";
+
+@theme {
+    /* Accent */
+    --color-accent-primary: var(--accent-cta-btn--primary);
+    --color-accent-secondary: var(--accent-secondary);
+
+    /* Surface */
+    --color-surface: var(--surface);
+    --color-surface-10: var(--surface-10);
+    --color-surface-25: var(--surface-25);
+    --color-surface-50: var(--surface-50);
+    --color-surface-75: var(--surface-75);
+    --color-surface-95: var(--surface-95);
+
+    /* Elevated */
+    --color-elevated: var(--elevated);
+    --color-elevated-10: var(--elevated-10);
+    --color-elevated-25: var(--elevated-25);
+    --color-elevated-50: var(--elevated-50);
+    --color-elevated-75: var(--elevated-75);
+    --color-elevated-95: var(--elevated-95);
+
+    /* Elevated 2 */
+    --color-elevated-2: var(--elevated-2);
+    --color-elevated-2-10: var(--elevated-2-10);
+    --color-elevated-2-25: var(--elevated-2-25);
+    --color-elevated-2-50: var(--elevated-2-50);
+    --color-elevated-2-75: var(--elevated-2-75);
+    --color-elevated-2-95: var(--elevated-2-95);
+
+    /* Elevated 3 */
+    --color-elevated-3: var(--elevated-3);
+    --color-elevated-3-10: var(--elevated-3-10);
+    --color-elevated-3-25: var(--elevated-3-25);
+    --color-elevated-3-50: var(--elevated-3-50);
+    --color-elevated-3-75: var(--elevated-3-75);
+    --color-elevated-3-95: var(--elevated-3-95);
+
+    /* Elevated 4 */
+    --color-elevated-4: var(--elevated-4);
+    --color-elevated-4-10: var(--elevated-4-10);
+    --color-elevated-4-25: var(--elevated-4-25);
+    --color-elevated-4-50: var(--elevated-4-50);
+    --color-elevated-4-75: var(--elevated-4-75);
+    --color-elevated-4-95: var(--elevated-4-95);
+
+    /* Other */
+    --color-elevated-hover: var(--elevated-hover);
+
+    --color-cta-primary: var(--color-cta-btn--primary);
+    --color-secondary: var(--color-secondary);
+
+    --color-primary: var(--colour-primary);
+    --color-primary-alt: var(--colour-secondary);
+    --color-muted: var(--colour-muted);
+
+    /* White */
+    --color-white-05: var(--white-muted-05);
+    --color-white-10: var(--white-muted-10);
+    --color-white-25: var(--white-muted-25);
+    --color-white-45: var(--white-muted-45);
+    --color-white-65: var(--white-muted-65);
+    --color-white-75: var(--white-muted-75);
+    --color-white-85: var(--white-muted-85);
+
+    /* Black */
+    --color-black-05: var(--black-muted-05);
+    --color-black-10: var(--black-muted-10);
+    --color-black-25: var(--black-muted-25);
+    --color-black-45: var(--black-muted-45);
+    --color-black-65: var(--black-muted-65);
+    --color-black-75: var(--black-muted-75);
+    --color-black-85: var(--black-muted-85);
+
+    /* Background images */
+    --background-image-simsav: var(--simsav-gradient);
+    --background-image-dotted-surface: var(--bg-dotted-surface);
+    --background-image-dotted-elevated: var(--bg-dotted-elevated);
+
+    /* Font size */
+    --text-heading: var(--heading);
+}
+
+@layer base {
 
 *{
     margin: 0;
@@ -131,4 +213,6 @@ html.lenis{
     :root{
         scroll-behavior: auto;
     }
+}
+
 }

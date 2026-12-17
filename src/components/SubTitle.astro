@@ -1,7 +1,7 @@
 ---
 const { as: Tag = "h3", class: className, style, ...props } = Astro.props;
 
-const classes = ["font-bold border-l-4 border-solid pl-3", className]
+const classes = ["font-bold border-l-4 border-solid border-gray-200 pl-3", className]
     .filter(Boolean)
     .join(" ");
 

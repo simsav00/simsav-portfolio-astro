@@ -15,10 +15,10 @@ const classes = [
     `rounded-xl border-4 border-dashed border-white-85
   transition-all duration-300 hover:-translate-y-1 hover:border-solid
   hover:shadow-xl hover:shadow-text-muted
-  bg-[linear-gradient(45deg,var(--tw-gradient-stops))]
+  bg-linear-[45deg]
   from-white-05 to-white-10
   `,
-    blur && "backdrop-blur-sm",
+    blur && "backdrop-blur-xs",
 ]
     .filter(Boolean)
     .join(" ");

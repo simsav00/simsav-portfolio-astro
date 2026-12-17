@@ -44,7 +44,7 @@ export const passionProjects = [
     {
         title: "simsav is a dev (Remastered)",
         href: "/",
-        datetime: "2026-12-16",
+        datetime: "2026-12-17",
         img: images.simsavisadevastro,
         techStack: ['astro', 'js', 'tailwindcss', 'cloudflare'],
     },
